@@ -4,3 +4,5 @@ export const products = [
   { name: 'Latte', price: 1.0 },
   { name: 'Pasta', price: 0.7 },
 ];
+
+

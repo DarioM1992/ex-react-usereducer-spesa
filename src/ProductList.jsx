@@ -11,9 +11,6 @@ const [addedProducts, setAddedProducts] = useState([]);
 console.log(addedProducts);
 
 
-
-
-
 //milestone-2
 // const addToCart = product => {
 //   const isProductAlreadyAdded = addedProducts.some(prod => prod.name === product.name);
@@ -36,9 +33,12 @@ const updateProductQuantity = (name, quantity) => {
   curr.map (prod => prod.name === name ? {...prod, quantity} : prod));
 }
 
-// const removeFromCart = product => {
-  
-// }
+const removeFromCart = product => {
+  setAddedProducts(curr => curr.filter(prod => prod.name !== product.name));
+}
+
+const totalPrice = addedProducts.reduce((acc, prod) => acc + (prod.price * prod.quantity),0);
+console.log(totalPrice);
 
 
   return (
@@ -65,8 +65,9 @@ const updateProductQuantity = (name, quantity) => {
             </li>
           ))}
         </ul>
+       
         </div>}
-    
+     <h3>Prezzo Totale: {totalPrice.toFixed(2)}€</h3>
     </>
   );
 }

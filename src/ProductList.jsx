@@ -29,6 +29,7 @@ const addToCart = product => {
 }
 
 const updateProductQuantity = (name, quantity) => {
+  if(quantity < 1 || isNaN(quantity)){return;}  //BONUS-1
   setAddedProducts(curr => 
   curr.map (prod => prod.name === name ? {...prod, quantity} : prod));
 }
@@ -47,9 +48,11 @@ console.log(totalPrice);
       <h1>Lista prodotti</h1>
       <ul>{products.map((product, index) => (
         <li key={index}>
-          <p>{product.name} ({product.price.toFixed(2)} €)</p>
+          <p>
+            {product.name} ({product.price.toFixed(2)} €)
+            </p>
           <button onClick={() => addToCart(product)}> Aggiungi al carrello</button>
-          <button onClick={() => removeFromCart(product)}> Rimuovi dal carrello</button>
+         
 
         </li>
       ))}
@@ -61,7 +64,15 @@ console.log(totalPrice);
         <ul>
           {addedProducts.map((product, index) => (
             <li key={index}>
-              <p>{product.quantity} x {product.name} ({product.price.toFixed(2)}€)</p>
+          <p>
+           {/* BONUS-1 */}
+            <input type="number" value={product.quantity} onChange={        
+              e => updateProductQuantity(product.name, parseInt(e.target.value))     
+              }/>     
+             {/* BONUS-1 */}
+            <span>x {product.name} ({product.price.toFixed(2)} €)</span>    
+            </p>
+              <button onClick={() => removeFromCart(product)}> Rimuovi dal carrello</button>
             </li>
           ))}
         </ul>
